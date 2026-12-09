@@ -571,7 +571,7 @@
       "version": "2.0.0",
       "date": "2026-04-28",
       "type": "minor",
-      "tag": "Latest",
+      "tag": null,
       "title": "DG-5F-S15 support and full UI/UX overhaul",
       "summary": "Added DG-5F-S15 model support along with broad UI/UX improvements and numerous bug fixes.",
       "stats": {
@@ -673,6 +673,31 @@
             },
             {
               "text": "Fixed visibility of zero values in User mode"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "software",
+      "version": "2.0.1",
+      "date": "2026-05-08",
+      "type": "patch",
+      "tag": "Latest",
+      "title": "Applied DGSDK 2.0.1 bug fix",
+      "summary": "Applied the bug fix from DGSDK 2.0.1.",
+      "stats": {
+        "features": 0,
+        "changes": 0,
+        "fixes": 1
+      },
+      "sections": [
+        {
+          "kind": "fix",
+          "title": "Bug fixes",
+          "items": [
+            {
+              "text": "Applied DGSDK 2.0.1 bug fix (decimal-place mismatch when receiving fingertip sensor data in developer mode)"
             }
           ]
         }
