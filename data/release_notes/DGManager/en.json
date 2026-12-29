@@ -683,7 +683,7 @@
       "version": "2.0.1",
       "date": "2026-05-08",
       "type": "patch",
-      "tag": "Latest",
+      "tag": null,
       "title": "Applied DGSDK 2.0.1 bug fix",
       "summary": "Applied the bug fix from DGSDK 2.0.1.",
       "stats": {
@@ -698,6 +698,310 @@
           "items": [
             {
               "text": "Applied DGSDK 2.0.1 bug fix (decimal-place mismatch when receiving fingertip sensor data in developer mode)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "software",
+      "version": "3.0.0",
+      "date": "2026-12-24",
+      "type": "major",
+      "tag": "Latest",
+      "title": "Diagnostics, module firmware update (DFU), and new sensor support",
+      "summary": "Added diagnostics, boot-mode-only connection and module firmware update (DFU), current gain settings, Load Detection, MAC address settings, Tactile 3D and Tactile Type 2 sensor support, 6-axis F/T contact point display, sensor logging and plotting, multilingual manuals (Korean/English/Japanese/Chinese), and Spy C++ export, along with performance and stability improvements and numerous bug fixes.",
+      "stats": {
+        "features": 25,
+        "changes": 34,
+        "fixes": 28
+      },
+      "sections": [
+        {
+          "kind": "doc",
+          "title": "Notes",
+          "items": [
+            {
+              "text": "Requires firmware 4.0 or later and DGSDK 3.0.0 or later"
+            }
+          ]
+        },
+        {
+          "kind": "feature",
+          "title": "New features",
+          "items": [
+            {
+              "text": "Added diagnostics (User mode) — check gripper status and view a report including device information; returns to the previous pose when diagnostics end (not supported over Modbus RTU)"
+            },
+            {
+              "text": "Added boot-mode-only connection"
+            },
+            {
+              "text": "Added module firmware update (DFU) (the socket is kept open, so you can continue with other modules after an update)"
+            },
+            {
+              "text": "DFU device list: shows MAIN and all modules detected on connection with firmware/bootloader versions and module M/S type; refresh instantly with Rescan (bootloader v1.7 or later)"
+            },
+            {
+              "text": "Bootloader v1.6 module support: module firmware update and ID change (device list and batch update require v1.7 or later)"
+            },
+            {
+              "text": "Batch module firmware update (Update All): sends the same file to all detected modules in sequence, with a progress bar and per-module status"
+            },
+            {
+              "text": "Module ID change: edit inline in the device list — valid range 1–100, duplicate IDs blocked, verified by a rescan after the change"
+            },
+            {
+              "text": "Sensor module finger ID change: view and change the current finger (1 thumb to 5 little finger) in the device list, confirmed by a rescan (bootloader v1.7 or later)"
+            },
+            {
+              "text": "Firmware compatibility table: shows compatible version combinations per model in the firmware update window and highlights the connected device's current combination"
+            },
+            {
+              "text": "Firmware filename check: compares the naming convention against the target model and module to prevent sending the wrong file — files that do not follow the convention or whose version is not in the compatibility table can be sent after confirming a warning (Proceed Anyway); files for other devices are blocked"
+            },
+            {
+              "text": "Added joint/finger Current Gain settings (Developer mode only)"
+            },
+            {
+              "text": "Load Detection: threshold current setting (Settings screen) + Dashboard load indicator (shows OK / detected joints)"
+            },
+            {
+              "text": "MAC address settings: set the MAC address and, over TCP, automatically load the current MAC from the device IP (supported firmware versions only); prompts for a power cycle after a change"
+            },
+            {
+              "text": "Added Japanese and Chinese manuals — four languages supported (Korean/English/Japanese/Chinese), with a language bar at the top that remembers the last viewed language"
+            },
+            {
+              "text": "Spy window: copy/save logs as ready-to-use C++ calls — filled with the actual input values to match SDK function signatures, with explanatory comments"
+            },
+            {
+              "text": "Manual code examples now shown as C++ syntax-highlighted code blocks with a copy button"
+            },
+            {
+              "text": "Merged main-screen right-click functions into the bottom toolbar and added new ones (rendering, CPU usage)"
+            },
+            {
+              "text": "Added selection of which real-time data to display on the main screen"
+            },
+            {
+              "text": "Added a control cycle item to Received Data Types"
+            },
+            {
+              "text": "Tactile 3D sensor (0x07) support: per-finger 3D cell force vectors, 2D map, resultant force display, and Auto focus finger (automatically follows the finger with the largest resultant force)"
+            },
+            {
+              "text": "Tactile Type 2 sensor support: 19-cell map per finger, Max value setting, Set Zero"
+            },
+            {
+              "text": "6-axis F/T sensor contact point display: contact position (mm) and force direction arrow on the sensor tip shape, Contact mode On/Off, per-finger contact threshold (N) and LPF alpha (0.01–1) settings"
+            },
+            {
+              "text": "Sensor screen logging & plotting: record sensor data to CSV and plot selected channels in real time (F/T, Tactile, and Tactile 3D)"
+            },
+            {
+              "text": "Sensor screen ⓘ button: opens the manual section for the installed sensor type"
+            },
+            {
+              "text": "Gripper Data Backup (User mode Settings screen): back up gripper data to any folder immediately, and open the default backup folder"
+            }
+          ]
+        },
+        {
+          "kind": "improvement",
+          "title": "Changes",
+          "items": [
+            {
+              "text": "Redesigned F/T sensor screen: per-finger cards (3D view + force/torque values + resultant force |F|), 3+2 layout, Force/torque ↔ Contact point tabs, collapsible logging panel"
+            },
+            {
+              "text": "Control cycle (Hz) display now updates in real time"
+            },
+            {
+              "text": "Applied code signing to the Windows installer and internal libraries"
+            },
+            {
+              "text": "Firmware update: the progress screen stays open from request to final confirmation to prevent duplicate commands, and versions are automatically rechecked by a rescan on completion"
+            },
+            {
+              "text": "Firmware update: module No Response and connection errors are now reported explicitly, prompting a retry after checking the cause"
+            },
+            {
+              "text": "Connection pre-check: if the detected model differs from the selected one, a prompt to change the model is shown with the actual model name"
+            },
+            {
+              "text": "Added an error code for incompatible firmware versions"
+            },
+            {
+              "text": "Improved manual style and content throughout (images, typos, and error codes cleaned up; ⓘ button section navigation works in all languages)"
+            },
+            {
+              "text": "Added dark theme support to the Connect screen"
+            },
+            {
+              "text": "New windows now open at the center of the display in use"
+            },
+            {
+              "text": "Updated the start guide"
+            },
+            {
+              "text": "Corrected Spy function names to match the actual SDK function names"
+            },
+            {
+              "text": "Unified IP, port, and firmware file messages in English"
+            },
+            {
+              "text": "Revised DG-5F-S15 default recipes and changed DG-1F / DG-2F images"
+            },
+            {
+              "text": "Adjusted Recipe screen UI"
+            },
+            {
+              "text": "Adjusted Control screen UI layout"
+            },
+            {
+              "text": "Limited the number of logs on the Spy screen (stability) and removed animations"
+            },
+            {
+              "text": "Clarified the blend wait input label/placeholder"
+            },
+            {
+              "text": "Changed the default monitoring current for compact models to 400"
+            },
+            {
+              "text": "Changed the initial tactile max value"
+            },
+            {
+              "text": "Revised guidance text on the Connect screen"
+            },
+            {
+              "text": "Updated the logo"
+            },
+            {
+              "text": "Improved STL exporter UI/UX; now explains that STOP freezes the live view so you can export the pose you want"
+            },
+            {
+              "text": "Clarified the firmware update warning (risk of internal firmware corruption; to abort, power-cycle the gripper before sending)"
+            },
+            {
+              "text": "Improved performance and stability (smoother 3D view, lower CPU/GPU usage when idle)"
+            },
+            {
+              "text": "Revised scroll and close event handling on the Manual screen"
+            },
+            {
+              "text": "Linux: sensor and status data are now received via callbacks (get-function polling removed)"
+            },
+            {
+              "text": "Linux install script now supports Ubuntu 26.04 and continues even if the package list update fails on an offline PC"
+            },
+            {
+              "text": "Tool screen: Fingertip Sensor now shows only detected sensors (\"No sensor detected\" if there are none)"
+            },
+            {
+              "text": "Changed the version separator in the Windows installer filename to underscores (DGManagerInstaller_ver_3_0_0.exe)"
+            },
+            {
+              "text": "Sensor logging: CSV output is now split so that long recordings can be saved"
+            },
+            {
+              "text": "Monitoring graphs now show every received sample with no gaps or duplicates"
+            },
+            {
+              "text": "Connection: if initial setup fails or times out right after connecting, the connection is now cleaned up so you can reconnect"
+            },
+            {
+              "text": "Updated the SDK library"
+            }
+          ]
+        },
+        {
+          "kind": "fix",
+          "title": "Bug fixes",
+          "items": [
+            {
+              "text": "Connect button is now disabled on connection errors"
+            },
+            {
+              "text": "Fixed Spy window not opening"
+            },
+            {
+              "text": "Fixed grasp settings being called again when clicking Spy"
+            },
+            {
+              "text": "Fixed vertical alignment of the Spy zoom (+/−) buttons"
+            },
+            {
+              "text": "Fixed blank area at the start of graphs"
+            },
+            {
+              "text": "Fixed models exported to STL as Z-up being mirrored left to right"
+            },
+            {
+              "text": "Improved pose synchronization for loop blends"
+            },
+            {
+              "text": "Improved safe saving of poses"
+            },
+            {
+              "text": "Fixed manual open requests being intermittently ignored"
+            },
+            {
+              "text": "Fixed manual (ⓘ) buttons on the Settings screen opening the wrong section"
+            },
+            {
+              "text": "Fixed the input field losing focus while searching the manual"
+            },
+            {
+              "text": "Fixed sensor scale"
+            },
+            {
+              "text": "Fixed gripper model name not showing at the bottom left of the Dashboard"
+            },
+            {
+              "text": "Fixed manual navigation errors"
+            },
+            {
+              "text": "Fixed app crash when communication is unstable"
+            },
+            {
+              "text": "Fixed the app closing during a backup and added a notice on exit"
+            },
+            {
+              "text": "Fixed the view jumping when first dragging the Dashboard 3D model"
+            },
+            {
+              "text": "Fixed Spy screen scroll error"
+            },
+            {
+              "text": "Fixed monitoring graph display error"
+            },
+            {
+              "text": "Fixed start guide bugs"
+            },
+            {
+              "text": "Fixed temperature alarm text"
+            },
+            {
+              "text": "Fixed tactile resolution and data received on Linux"
+            },
+            {
+              "text": "Fixed Tactile 3D cell force unit (the resultant force unit was being applied to cell forces)"
+            },
+            {
+              "text": "Fixed current gain values disappearing when loading a gain recipe"
+            },
+            {
+              "text": "Fixed saved values and gripper values going out of sync when a recipe fails to load"
+            },
+            {
+              "text": "Fixed blend progress disappearing from the Control screen during a blend"
+            },
+            {
+              "text": "Fixed temperature alarm codes 481–490 not being classified as temperature alarms"
+            },
+            {
+              "text": "Fixed \"Current(mA)\" label typo and DG-4F current area layout on the Control screen"
             }
           ]
         }
