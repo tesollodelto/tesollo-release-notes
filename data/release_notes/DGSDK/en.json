@@ -41,7 +41,7 @@
       "summary": "DG-3F-M can now be controlled. DG-5F control was refined and various bugs were fixed.",
       "stats": {
         "features": 2,
-        "changes": 1,
+        "changes": 0,
         "fixes": 1
       },
       "sections": [
@@ -461,7 +461,7 @@
       "summary": "Fixed DG-2F-M and DG-1F-M kinematics and improved DG-4F-M processing performance.",
       "stats": {
         "features": 0,
-        "changes": 1,
+        "changes": 2,
         "fixes": 0
       },
       "sections": [
@@ -557,7 +557,7 @@
       "summary": "Added DG-5F-S and DG-5F-S15 models and new FT/Tactile fingertip sensors. The grasp algorithm now scales dynamically based on the number of finger joints.",
       "stats": {
         "features": 4,
-        "changes": 4,
+        "changes": 5,
         "fixes": 4
       },
       "sections": [
@@ -657,62 +657,80 @@
       "date": "2026-12-24",
       "type": "major",
       "tag": "Latest",
-      "title": "Load/temperature detection, DFU, diagnostics, and new sensors",
-      "summary": "Added software-based load and temperature detection, DFU, diagnostics, 6-axis F/T sensor Contact mode, and Tactile 3D and Tactile Type 2 sensors. The 4-axis sensor has been removed, and bugs including communication drops on laptops have been fixed.",
+      "title": "Load and Temperature Detection, DFU, Diagnostics, and New Sensor Support",
+      "summary": "Added software-based load and temperature detection, DFU, diagnostics, and support for Contact Mode on 6-axis F/T sensors, Tactile 3D sensors, and Tactile Type 2 sensors. Removed support for 4-axis sensors and fixed several bugs, including communication interruptions on laptops.",
       "stats": {
-        "features": 4,
+        "features": 7,
         "changes": 2,
-        "fixes": 3
+        "fixes": 5
       },
       "sections": [
         {
           "kind": "feature",
-          "title": "New features",
+          "title": "New Features",
           "items": [
             {
-              "text": "Added software-based load detection and temperature detection"
+              "text": "Added support for Contact Mode on 6-axis F/T sensors, M Tactile High, Tactile 3D sensors, and Tactile Type 2 sensors."
             },
             {
-              "text": "Added 6-axis F/T sensor Contact mode, Tactile 3D sensor, and Tactile Type 2 sensor"
+              "text": "Added Device Firmware Update (DFU) functionality."
             },
             {
-              "text": "Added DFU"
+              "text": "Added diagnostic functions to check current, temperature, communication cycle time, and internal control cycle time."
             },
             {
-              "text": "Added diagnostics (timer-based operation)"
+              "text": "Added temperature detection. An error code is written to ReceivedGripperData.lastError when the temperature reaches the configured threshold."
+            },
+            {
+              "text": "Added load detection. An error code is written to ReceivedGripperData.lastError when the change in current reaches the configured threshold."
+            },
+            {
+              "text": "Added error codes for load and temperature detection to the DG_RESULT enum (starting at 441)."
+            },
+            {
+              "text": "Added module information retrieval, along with the ModuleConfig struct and DG_MODULE_TYPE enum."
             }
           ]
         },
         {
           "kind": "improvement",
-          "title": "Changes",
+          "title": "Improvements",
           "items": [
             {
-              "text": "Updated SampleProgram to ver 3.0.0"
+              "text": "Updated the ReceivedFingertipSensorData struct to change the data type and size of tactile sensor data."
+            },
+            {
+              "text": "Added support for paths containing Korean characters when specifying the Restore path."
             }
           ]
         },
         {
           "kind": "breaking",
-          "title": "Removed",
+          "title": "Removed Features",
           "items": [
             {
-              "text": "Removed 4-axis sensor"
+              "text": "Removed support for 4-axis sensors."
             }
           ]
         },
         {
           "kind": "fix",
-          "title": "Bug fixes",
+          "title": "Bug Fixes",
           "items": [
             {
-              "text": "Fixed communication drops on Windows / Linux laptops"
+              "text": "Fixed an issue that caused communication interruptions on laptops running Windows or Linux."
             },
             {
-              "text": "Fixed Enum typos"
+              "text": "Corrected typos in enum definitions."
             },
             {
-              "text": "Fixed Restore to support paths containing Korean characters"
+              "text": "Fixed an issue with the Restore function when using paths containing Korean characters."
+            },
+            {
+              "text": "Fixed an issue with speed and temperature readings on the DG-2F-M and DG-1F-M."
+            },
+            {
+              "text": "Corrected the kinematic model of the DG-4F-M to improve grasping motion."
             }
           ]
         }
