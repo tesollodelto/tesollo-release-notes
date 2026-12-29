@@ -161,8 +161,8 @@
       "date": "2025-06-13",
       "type": "minor",
       "tag": null,
-      "title": "Linux .so 배포 및 에이딘 FT 센서",
-      "summary": "SDK가 Linux용 Shared Object(.so) 배포를 시작합니다. 에이딘 FT 센서 관련 기능과 신규 Getter 함수들이 추가되었습니다.",
+      "title": "Linux .so 배포 및 FT 센서",
+      "summary": "SDK가 Linux용 Shared Object(.so) 배포를 시작합니다. FT 센서 관련 기능과 신규 Getter 함수들이 추가되었습니다.",
       "stats": {
         "features": 8,
         "changes": 0,
@@ -177,7 +177,7 @@
               "text": "리눅스용 라이브러리 (.so) 배포"
             },
             {
-              "text": "에이딘 FT 센서 관련 기능 추가 (센서 데이터 수신, 센서 초기화 함수)"
+              "text": "FT 센서 관련 기능 추가 (센서 데이터 수신, 센서 초기화 함수)"
             },
             {
               "text": "기존 콜백 함수 파라미터 Getter 함수 추가 (Linux 환경에서 JS 사용 시 권장)"

@@ -161,8 +161,8 @@
       "date": "2025-06-13",
       "type": "minor",
       "tag": null,
-      "title": "Linux .so distribution and Aidin FT sensor",
-      "summary": "The SDK now ships a Linux Shared Object (.so). Added Aidin FT sensor features and new getter functions.",
+      "title": "Linux .so distribution and FT sensor",
+      "summary": "The SDK now ships a Linux Shared Object (.so). Added FT sensor features and new getter functions.",
       "stats": {
         "features": 8,
         "changes": 0,
@@ -177,7 +177,7 @@
               "text": "Linux library (.so) distribution"
             },
             {
-              "text": "Added Aidin FT sensor features (sensor data receive, sensor init)"
+              "text": "Added FT sensor features (sensor data receive, sensor init)"
             },
             {
               "text": "Added getters for existing callback parameters (recommended when using JS on Linux)"
