@@ -631,7 +631,7 @@
       "version": "2.0.1",
       "date": "2026-05-08",
       "type": "patch",
-      "tag": "Latest",
+      "tag": null,
       "title": "DG-5F-S series support and new fingertip sensors",
       "summary": "Added DG-5F-S and DG-5F-S15 models and new FT/Tactile fingertip sensors. The grasp algorithm now scales dynamically based on the number of finger joints.",
       "stats": {
@@ -646,6 +646,73 @@
           "items": [
             {
               "text": "Fixed decimal-place mismatch when receiving fingertip sensor data in developer mode (missing '/10')"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "sdk",
+      "version": "3.0.0",
+      "date": "2026-12-24",
+      "type": "major",
+      "tag": "Latest",
+      "title": "Load/temperature detection, DFU, diagnostics, and new sensors",
+      "summary": "Added software-based load and temperature detection, DFU, diagnostics, 6-axis F/T sensor Contact mode, and Tactile 3D and Tactile Type 2 sensors. The 4-axis sensor has been removed, and bugs including communication drops on laptops have been fixed.",
+      "stats": {
+        "features": 4,
+        "changes": 2,
+        "fixes": 3
+      },
+      "sections": [
+        {
+          "kind": "feature",
+          "title": "New features",
+          "items": [
+            {
+              "text": "Added software-based load detection and temperature detection"
+            },
+            {
+              "text": "Added 6-axis F/T sensor Contact mode, Tactile 3D sensor, and Tactile Type 2 sensor"
+            },
+            {
+              "text": "Added DFU"
+            },
+            {
+              "text": "Added diagnostics (timer-based operation)"
+            }
+          ]
+        },
+        {
+          "kind": "improvement",
+          "title": "Changes",
+          "items": [
+            {
+              "text": "Updated SampleProgram to ver 3.0.0"
+            }
+          ]
+        },
+        {
+          "kind": "breaking",
+          "title": "Removed",
+          "items": [
+            {
+              "text": "Removed 4-axis sensor"
+            }
+          ]
+        },
+        {
+          "kind": "fix",
+          "title": "Bug fixes",
+          "items": [
+            {
+              "text": "Fixed communication drops on Windows / Linux laptops"
+            },
+            {
+              "text": "Fixed Enum typos"
+            },
+            {
+              "text": "Fixed Restore to support paths containing Korean characters"
             }
           ]
         }

@@ -630,7 +630,7 @@
       "version": "2.0.1",
       "date": "2026-05-08",
       "type": "patch",
-      "tag": "Latest",
+      "tag": null,
       "title": "DG-5F-S 시리즈 지원 및 신규 핑거팁 센서",
       "summary": "DG-5F-S, DG-5F-S15 모델과 신규 FT/Tactile 핑거팁 센서가 추가되었으며, 파지 알고리즘이 손가락 관절 갯수에 따라 동적으로 계산되도록 개선되었습니다.",
       "stats": {
@@ -646,6 +646,73 @@
           "items": [
             {
               "text": "개발자 모드 핑거팁 센서 수신 시 데이터 소수점 안맞는 오류 수정 ( '/10' 누락 )"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "sdk",
+      "version": "3.0.0",
+      "date": "2026-12-24",
+      "type": "major",
+      "tag": "Latest",
+      "title": "부하·온도 감지, DFU, 진단기능 및 신규 센서 추가",
+      "summary": "소프트웨어 자체 부하·온도 감지, DFU, 진단기능과 6축 F/T 센서 Contact mode, Tactile 3D·Tactile Type 2 센서가 추가되었습니다. 4축 센서는 삭제되었으며, 노트북 환경의 통신 끊김 등 버그가 수정되었습니다.",
+      "stats": {
+        "features": 4,
+        "changes": 2,
+        "fixes": 3
+      },
+      "sections": [
+        {
+          "kind": "feature",
+          "title": "신규 기능",
+          "items": [
+            {
+              "text": "소프트웨어 자체 부하 감지 및 온도 감지 기능 추가"
+            },
+            {
+              "text": "6축 F/T 센서 Contact mode, Tactile 3D 센서, Tactile Type 2 센서 추가"
+            },
+            {
+              "text": "DFU 추가"
+            },
+            {
+              "text": "진단기능 추가 (타이머 기준 동작)"
+            }
+          ]
+        },
+        {
+          "kind": "improvement",
+          "title": "기능 수정",
+          "items": [
+            {
+              "text": "SampleProgram ver 3.0.0 업데이트"
+            }
+          ]
+        },
+        {
+          "kind": "breaking",
+          "title": "제거된 항목",
+          "items": [
+            {
+              "text": "4축 센서 삭제"
+            }
+          ]
+        },
+        {
+          "kind": "fix",
+          "title": "버그 수정",
+          "items": [
+            {
+              "text": "Windows / Linux가 적용된 노트북 환경에서 통신이 끊기는 버그 수정"
+            },
+            {
+              "text": "Enum 오타 수정"
+            },
+            {
+              "text": "Restore 기능 한글 경로 호환되도록 수정"
             }
           ]
         }
